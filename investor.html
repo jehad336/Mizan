@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميزان — للمستثمرين</title>
+<meta name="description" content="فرصة استثمارية في أول منصة رقمية مغلقة لتجار الأدوية والمستلزمات الطبية في السعودية">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚕️</text></svg>">
+<style>
+:root{--bg:#080F1C;--surf:#0C1828;--card:#101E30;--border:#182840;--accent:#00C896;--adim:rgba(0,200,150,.10);--amid:rgba(0,200,150,.22);--gold:#F5A623;--gdim:rgba(245,166,35,.10);--gmid:rgba(245,166,35,.22);--purple:#8B5CF6;--pdim:rgba(139,92,246,.10);--red:#FF5A5A;--rdim:rgba(255,90,90,.10);--text:#E4F0FF;--soft:#8AAAC8;--muted:#3D5A78}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(8,15,28,.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:20px;font-weight:900;color:var(--text);text-decoration:none}.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center}
+.nav-links a{color:var(--soft);font-size:13px;text-decoration:none;transition:color .2s;font-weight:600}.nav-links a:hover{color:var(--accent)}
+.btn-back{background:var(--card);border:1px solid var(--border);color:var(--soft);border-radius:10px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s}.btn-back:hover{border-color:var(--accent);color:var(--accent)}
+.btn-cta{background:var(--accent);border:none;color:var(--bg);border-radius:10px;padding:8px 20px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .2s}.btn-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,200,150,.35)}
+
+/* HERO */
+.i-hero{min-height:90vh;display:flex;align-items:center;justify-content:center;padding:120px 48px 80px;position:relative;overflow:hidden;text-align:center}
+.i-hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(0,200,150,.08) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 90% 70%,rgba(139,92,246,.06) 0%,transparent 60%)}
+.i-hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,200,150,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,150,.03) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%)}
+.conf-badge{display:inline-flex;align-items:center;gap:8px;background:var(--rdim);border:1px solid rgba(255,90,90,.3);border-radius:100px;padding:6px 16px;margin-bottom:24px;font-size:11px;color:var(--red);font-weight:700}
+.conf-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.5s ease infinite}
+.i-title{font-size:clamp(36px,5vw,68px);font-weight:900;line-height:1.08;letter-spacing:-2px;margin-bottom:18px}
+.i-title .ac{color:var(--accent)}
+.i-sub{font-size:16px;color:var(--soft);max-width:540px;margin:0 auto 36px;line-height:1.8}
+.i-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.btn-big{background:var(--accent);color:var(--bg);border:none;border-radius:14px;padding:16px 36px;font-size:16px;font-weight:800;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-block}.btn-big:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,200,150,.4)}
+.btn-big-out{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px 36px;font-size:16px;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-block}.btn-big-out:hover{border-color:var(--accent);color:var(--accent)}
+
+/* NDA GATE */
+.nda-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;max-width:480px;margin:0 auto;text-align:right}
+.nda-title{font-size:15px;font-weight:800;margin-bottom:10px}
+.nda-text{font-size:12px;color:var(--soft);line-height:1.7;margin-bottom:18px}
+.nda-check{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;cursor:pointer}
+.nda-check input{margin-top:3px;accent-color:var(--accent);width:15px;height:15px;flex-shrink:0}
+.nda-check span{font-size:12px;color:var(--soft);line-height:1.6}
+.nda-btn{width:100%;background:var(--border);color:var(--muted);border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:800;cursor:not-allowed;transition:all .3s}
+.nda-btn.active{background:var(--accent);color:var(--bg);cursor:pointer}
+.nda-btn.active:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,200,150,.35)}
+
+/* SECTIONS */
+.section{padding:88px 0}
+.section-inner{max-width:1100px;margin:0 auto;padding:0 48px}
+.section-alt{background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.sec-title{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-1.5px;margin-bottom:14px;line-height:1.1}
+.sec-desc{font-size:15px;color:var(--soft);max-width:480px;line-height:1.8}
+
+/* OPPORTUNITY */
+.opp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.opp-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:transform .25s}
+.opp-card:hover{transform:translateY(-3px)}
+.opp-line{position:absolute;top:0;left:0;right:0;height:2px}
+.opp-icon{font-size:28px;margin-bottom:12px}
+.opp-val{font-size:28px;font-weight:900;margin-bottom:4px}
+.opp-title{font-size:14px;font-weight:800;margin-bottom:8px}
+.opp-desc{font-size:12px;color:var(--soft);line-height:1.7}
+
+/* TRACTION */
+.traction-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.traction-items{display:flex;flex-direction:column;gap:14px}
+.tr-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.tr-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.tr-title{font-size:13px;font-weight:800;margin-bottom:2px}
+.tr-desc{font-size:11px;color:var(--soft)}
+.tr-check{font-size:16px;margin-right:auto;flex-shrink:0}
+
+/* FINANCIALS */
+.fin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
+.fin-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.fin-title{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.fin-val{font-size:26px;font-weight:900;margin-bottom:4px}
+.fin-sub{font-size:11px;color:var(--soft)}
+.fin-table{margin-top:48px;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.fin-table-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:14px 20px;background:var(--surf);border-bottom:1px solid var(--border)}
+.fin-table-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:13px 20px;border-bottom:1px solid var(--border)}
+.fin-table-row:last-child{border-bottom:none;background:var(--adim)}
+.fin-th{font-size:10px;font-weight:800;color:var(--muted);text-align:center}.fin-th:first-child{text-align:right}
+.fin-td{font-size:12px;font-weight:700;text-align:center;color:var(--soft)}.fin-td:first-child{text-align:right;color:var(--text)}
+.fin-td.green{color:var(--accent)}.fin-td.gold{color:var(--gold)}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;text-align:center;transition:border-color .2s}.team-card:hover{border-color:var(--amid)}
+.team-av{width:62px;height:62px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--adim);border:1px solid var(--amid)}
+.team-name{font-size:15px;font-weight:800;margin-bottom:4px}
+.team-role{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.team-bio{font-size:12px;color:var(--soft);line-height:1.6}
+
+/* ASK */
+.ask-box{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:40px;margin-top:48px;text-align:center;position:relative;overflow:hidden}
+.ask-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--purple),var(--gold))}
+.ask-amount{font-size:56px;font-weight:900;color:var(--accent);margin-bottom:8px}
+.ask-label{font-size:14px;color:var(--soft);margin-bottom:28px}
+.ask-use{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px;text-align:right}
+.ask-use-item{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px}
+.ask-use-pct{font-size:20px;font-weight:900;color:var(--accent);margin-bottom:4px}
+.ask-use-label{font-size:11px;color:var(--soft)}
+
+/* CONTACT */
+.contact-box{background:var(--card);border:1px solid var(--amid);border-radius:20px;padding:32px;margin-top:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;font-weight:700;color:var(--muted)}
+.form-input{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;direction:rtl}
+.form-input:focus{border-color:var(--accent)}
+.form-input::placeholder{color:var(--muted)}
+.form-textarea{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;resize:vertical;min-height:100px;direction:rtl}
+.form-textarea:focus{border-color:var(--accent)}
+.form-textarea::placeholder{color:var(--muted)}
+.form-submit{width:100%;background:var(--accent);color:var(--bg);border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;transition:all .25s;margin-top:4px;font-family:inherit}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,200,150,.35)}
+.form-note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:28px 48px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-logo{font-size:18px;font-weight:900}.footer-logo span{color:var(--accent)}
+.footer-copy{font-size:11px;color:var(--muted)}
+.footer-links{display:flex;gap:18px}.footer-links a{font-size:11px;color:var(--muted);text-decoration:none;transition:color .2s}.footer-links a:hover{color:var(--accent)}
+
+/* NDA gate overlay */
+#ndaGate{position:fixed;inset:0;background:rgba(8,15,28,.97);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+#mainContent{display:none}
+
+@media(max-width:768px){
+  nav{padding:12px 20px}.nav-links{display:none}
+  .i-hero{padding:100px 20px 60px}
+  .section-inner{padding:0 20px}
+  .opp-grid,.team-grid{grid-template-columns:1fr}
+  .traction-grid{grid-template-columns:1fr}
+  .fin-grid{grid-template-columns:1fr}
+  .ask-use{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  footer{padding:24px 20px}.footer-inner{flex-direction:column;text-align:center}
+  .fin-table-header,.fin-table-row{grid-template-columns:1.5fr 1fr 1fr 1fr}
+  .fin-table-header .fin-th:nth-child(5),.fin-table-row .fin-td:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NDA GATE -->
+<div id="ndaGate">
+  <div class="nda-box">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:32px;margin-bottom:10px">🔐</div>
+      <div style="font-size:20px;font-weight:900;margin-bottom:6px">وثيقة سرية</div>
+      <div style="font-size:12px;color:var(--muted)">هذه الصفحة معدّة للمستثمرين المؤهلين فقط</div>
+    </div>
+    <div class="nda-title">اتفاقية السرية</div>
+    <div class="nda-text">بالموافقة على الشروط أدناه، تقرّ بأنك مستثمر مؤهل وتوافق على عدم مشاركة المعلومات الواردة في هذه الوثيقة مع أي طرف ثالث دون إذن مسبق من فريق ميزان.</div>
+    <label class="nda-check">
+      <input type="checkbox" id="ndaCheck" onchange="toggleNDA()">
+      <span>أوافق على اتفاقية السرية وأقرّ بأنني مستثمر مؤهل. لن أشارك هذه المعلومات مع أي طرف ثالث.</span>
+    </label>
+    <button class="nda-btn" id="ndaBtn" onclick="enterSite()">الدخول إلى وثيقة المستثمرين</button>
+    <div style="text-align:center;margin-top:16px"><a href="index.html" style="font-size:11px;color:var(--muted);text-decoration:none">← العودة للصفحة الرئيسية</a></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<nav>
+  <a href="index.html" class="nav-logo"><span>مي</span>زان</a>
+  <ul class="nav-links">
+    <li><a href="#opportunity">الفرصة</a></li>
+    <li><a href="#traction">ما أنجزناه</a></li>
+    <li><a href="#financials">الأرقام</a></li>
+    <li><a href="#team">الفريق</a></li>
+    <li><a href="#ask">طلب الاستثمار</a></li>
+  </ul>
+  <div style="display:flex;gap:10px">
+    <a href="index.html" class="btn-back">← الرئيسية</a>
+    <a href="#ask" class="btn-cta">طلب اجتماع</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="i-hero">
+  <div class="i-hero-bg"></div>
+  <div class="i-hero-grid"></div>
+  <div style="position:relative;max-width:720px">
+    <div class="conf-badge"><div class="conf-dot"></div>وثيقة سرية · للمستثمرين فقط</div>
+    <h1 class="i-title">
+      فرصة تأسيسية في<br>سوق بـ <span class="ac">47 مليار</span><br>بلا منافس
+    </h1>
+    <p class="i-sub">ميزان تبني أول منصة رقمية مغلقة لتجار جملة الأدوية والمستلزمات الطبية في المملكة — وتبحث عن شريك استراتيجي في مرحلة البذرة.</p>
+    <div class="i-actions">
+      <a href="#ask" class="btn-big">طلب اجتماع مع الفريق</a>
+      <a href="#opportunity" class="btn-big-out">استعرض الفرصة</a>
+    </div>
+    <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="color:var(--accent)">✓</span> نموذج أعمال واضح</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="color:var(--accent)">✓</span> شبكة عملاء جاهزة</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="color:var(--accent)">✓</span> لا منافس مباشر</div>
+    </div>
+  </div>
+</div>
+
+<!-- OPPORTUNITY -->
+<div class="section" id="opportunity">
+  <div class="section-inner">
+    <div class="fade-up"><div class="eyebrow">الفرصة</div>
+    <h2 class="sec-title">السوق كبير،<br>الوقت مناسب، الفراغ واضح</h2>
+    <p class="sec-desc">قطاع الأدوية والمستلزمات الطبية في السعودية ينمو بقوة مدفوعاً برؤية 2030 — ولا توجد منصة رقمية تخدم تجار الجملة فيه.</p></div>
+    <div class="opp-grid">
+      <div class="opp-card fade-up d1"><div class="opp-line" style="background:linear-gradient(90deg,var(--accent),#00FFB3)"></div><div class="opp-icon">💊</div><div class="opp-val" style="color:var(--accent)">47B ﷼</div><div class="opp-title">حجم السوق المستهدف</div><div class="opp-desc">حجم سوق الأدوية والمستلزمات الطبية في المملكة العربية السعودية 2025.</div></div>
+      <div class="opp-card fade-up d2"><div class="opp-line" style="background:linear-gradient(90deg,var(--gold),#FFD700)"></div><div class="opp-icon">📈</div><div class="opp-val" style="color:var(--gold)">23% CAGR</div><div class="opp-title">معدل نمو مركب</div><div class="opp-desc">معدل النمو السنوي المركب المتوقع للقطاع حتى 2030 مدفوعاً بأهداف رؤية 2030.</div></div>
+      <div class="opp-card fade-up d3"><div class="opp-line" style="background:linear-gradient(90deg,var(--red),var(--gold))"></div><div class="opp-icon">🎯</div><div class="opp-val" style="color:var(--red)">صفر</div><div class="opp-title">منافس مباشر</div><div class="opp-desc">لا توجد منصة رقمية متخصصة تخدم تجار جملة الأدوية في السوق السعودي حتى الآن.</div></div>
+      <div class="opp-card fade-up d1"><div class="opp-line" style="background:linear-gradient(90deg,var(--purple),#B47FFF)"></div><div class="opp-icon">👥</div><div class="opp-val" style="color:var(--purple)">+3,200</div><div class="opp-title">تاجر جملة محتمل</div><div class="opp-desc">عدد تجار الجملة النشطين في قطاع الأدوية والمستلزمات الطبية في المملكة.</div></div>
+      <div class="opp-card fade-up d2"><div class="opp-line" style="background:linear-gradient(90deg,var(--accent),var(--purple))"></div><div class="opp-icon">🏥</div><div class="opp-val" style="color:var(--accent)">5.6%</div><div class="opp-title">هدف الإنفاق الصحي</div><div class="opp-desc">هدف رؤية 2030 لرفع نسبة الإنفاق الصحي من الناتج المحلي — من 4.5% حالياً.</div></div>
+      <div class="opp-card fade-up d3"><div class="opp-line" style="background:linear-gradient(90deg,var(--gold),var(--accent))"></div><div class="opp-icon">⚡</div><div class="opp-val" style="color:var(--gold)">مبكر</div><div class="opp-title">نافذة الدخول المثلى</div><div class="opp-desc">المنصة في مرحلة البذرة — الدخول الآن يعني أفضل تقييم وأكبر حصة بأقل تكلفة.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACTION -->
+<div class="section section-alt" id="traction">
+  <div class="section-inner">
+    <div class="fade-up"><div class="eyebrow">ما أنجزناه</div>
+    <h2 class="sec-title">لسنا فكرة فقط —<br>لدينا أساس جاهز</h2>
+    <p class="sec-desc">قبل أي سطر كود، جمعنا ما يجعل معظم الشركات الناشئة تفشل في السنة الأولى.</p></div>
+    <div class="traction-grid">
+      <div class="traction-items fade-up">
+        <div class="tr-item"><div class="tr-icon" style="background:var(--adim);border:1px solid var(--amid)">🏢</div><div><div class="tr-title">شركة مسجلة وجاهزة</div><div class="tr-desc">الكيان القانوني مؤسس والوثائق التجارية جاهزة</div></div><div class="tr-check">✅</div></div>
+        <div class="tr-item"><div class="tr-icon" style="background:var(--adim);border:1px solid var(--amid)">⚖️</div><div><div class="tr-title">مستشار قانوني متعاون</div><div class="tr-desc">متخصص في القطاع الصحي والتجارة الإلكترونية — فاعل من اليوم الأول</div></div><div class="tr-check">✅</div></div>
+        <div class="tr-item"><div class="tr-icon" style="background:var(--adim);border:1px solid var(--amid)">🏪</div><div><div class="tr-title">شبكة تجار جملة جاهزة</div><div class="tr-desc">علاقات مسبقة مع تجار أدوية ومستلزمات — البائع موجود قبل الإطلاق</div></div><div class="tr-check">✅</div></div>
+        <div class="tr-item"><div class="tr-icon" style="background:var(--adim);border:1px solid var(--amid)">💊</div><div><div class="tr-title">صيدليات تجارية كشركاء</div><div class="tr-desc">المشتري موجود أيضاً — الطرفان محجوزان قبل بناء المنصة</div></div><div class="tr-check">✅</div></div>
+        <div class="tr-item"><div class="tr-icon" style="background:var(--adim);border:1px solid var(--amid)">🏭</div><div><div class="tr-title">علاقات مع شركات الأم</div><div class="tr-desc">موردون كبار جاهزون لنشر عروضهم على المنصة فور الإطلاق</div></div><div class="tr-check">✅</div></div>
+        <div class="tr-item"><div class="tr-icon" style="background:var(--adim);border:1px solid var(--amid)">📱</div><div><div class="tr-title">نموذج أولي تفاعلي</div><div class="tr-desc">Prototype كامل للتطبيق جاهز للعرض على المستثمرين والمطورين</div></div><div class="tr-check">✅</div></div>
+      </div>
+      <div class="fade-up d2">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:14px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:18px;font-weight:700">مؤشرات الجاهزية</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--soft)">جاهزية السوق</span><span style="font-weight:700;color:var(--accent)">95%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:95%;height:100%;background:var(--accent);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--soft)">الأساس القانوني</span><span style="font-weight:700;color:var(--accent)">90%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:90%;height:100%;background:var(--accent);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--soft)">شبكة العملاء</span><span style="font-weight:700;color:var(--gold)">80%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:80%;height:100%;background:var(--gold);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--soft)">التصميم والمنتج</span><span style="font-weight:700;color:var(--gold)">70%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:70%;height:100%;background:var(--gold);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--soft)">البرمجة والبناء</span><span style="font-weight:700;color:var(--purple)">15%</span></div><div style="height:6px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:15%;height:100%;background:var(--purple);border-radius:4px"></div></div></div>
+          </div>
+        </div>
+        <div style="background:var(--adim);border:1px solid var(--amid);border-radius:16px;padding:20px;text-align:center">
+          <div style="font-size:20px;margin-bottom:8px">🎯</div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:6px">أكبر ميزة تنافسية</div>
+          <div style="font-size:12px;color:var(--soft);line-height:1.7">المؤسس لديه الطرفين جاهزين قبل الإطلاق — البائع والمشتري. معظم الشركات الناشئة تموت وهي تبحث عنهما.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCIALS -->
+<div class="section" id="financials">
+  <div class="section-inner">
+    <div class="fade-up"><div class="eyebrow">الأرقام</div>
+    <h2 class="sec-title">توقعات مالية<br>محافظة وواقعية</h2>
+    <p class="sec-desc">بنينا التوقعات على افتراضات متحفظة — النمو الفعلي مع شبكة العملاء الموجودة قد يكون أسرع.</p></div>
+    <div class="fin-grid fade-up">
+      <div class="fin-card"><div class="fin-title">التكلفة الإجمالية للبناء</div><div class="fin-val" style="color:var(--accent)">55,000 – 100,000 ﷼</div><div class="fin-sub">تصميم + برمجة + سيرفر + نشر + احتياطي</div></div>
+      <div class="fin-card"><div class="fin-title">نقطة التعادل المتوقعة</div><div class="fin-val" style="color:var(--gold)">الشهر الثامن</div><div class="fin-sub">بناءً على 100 مشترك Pro + إيرادات الجلسات</div></div>
+      <div class="fin-card"><div class="fin-title">الإيراد الشهري — الشهر 12</div><div class="fin-val" style="color:var(--accent)">85,000+ ﷼</div><div class="fin-sub">اشتراكات + مظاريف + عمولات تمويل</div></div>
+      <div class="fin-card"><div class="fin-title">تقييم ما قبل الاستثمار</div><div class="fin-val" style="color:var(--purple)">قابل للتفاوض</div><div class="fin-sub">بناءً على الأصول الموجودة والشبكة المسبقة</div></div>
+    </div>
+    <div class="fin-table fade-up">
+      <div class="fin-table-header">
+        <div class="fin-th" style="text-align:right">مصدر الإيراد</div>
+        <div class="fin-th">ش 3</div>
+        <div class="fin-th">ش 6</div>
+        <div class="fin-th">ش 9</div>
+        <div class="fin-th">ش 12</div>
+      </div>
+      <div class="fin-table-row"><div class="fin-td">اشتراكات Pro (49 ﷼/شهر)</div><div class="fin-td">2,450</div><div class="fin-td">7,350</div><div class="fin-td">14,700</div><div class="fin-td green">24,500</div></div>
+      <div class="fin-table-row"><div class="fin-td">اشتراكات Enterprise (199 ﷼)</div><div class="fin-td">—</div><div class="fin-td">995</div><div class="fin-td">2,985</div><div class="fin-td green">5,970</div></div>
+      <div class="fin-table-row"><div class="fin-td">فتح المظاريف (20 ﷼)</div><div class="fin-td">800</div><div class="fin-td">2,400</div><div class="fin-td">4,800</div><div class="fin-td green">8,000</div></div>
+      <div class="fin-table-row"><div class="fin-td">عمولات التمويل (3%)</div><div class="fin-td">—</div><div class="fin-td">3,000</div><div class="fin-td">9,000</div><div class="fin-td green">18,000</div></div>
+      <div class="fin-table-row"><div class="fin-td" style="font-weight:900">الإجمالي الشهري</div><div class="fin-td" style="color:var(--soft)">3,250</div><div class="fin-td" style="color:var(--gold)">13,745</div><div class="fin-td" style="color:var(--gold)">31,485</div><div class="fin-td green" style="font-weight:900">56,470</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="section section-alt" id="team">
+  <div class="section-inner">
+    <div class="fade-up"><div class="eyebrow">الفريق</div>
+    <h2 class="sec-title">خبرة في القطاع<br>وشبكة جاهزة</h2></div>
+    <div class="team-grid">
+      <div class="team-card fade-up d1"><div class="team-av">👨‍💼</div><div class="team-name">المؤسس</div><div class="team-role">CEO & Product</div><div class="team-bio">خبرة مباشرة في القطاع الصحي. يمتلك شبكة علاقات جاهزة مع تجار الجملة والصيدليات وشركات الأم. شركة مسجلة ومستشار قانوني جاهزان.</div></div>
+      <div class="team-card fade-up d2"><div class="team-av">⚖️</div><div class="team-name">المستشار القانوني</div><div class="team-role">Legal Advisor</div><div class="team-bio">متخصص في قانون التجارة الإلكترونية والقطاع الصحي في المملكة. يعمل على صياغة عقود المنصة ومتطلبات SFDA وساما.</div></div>
+      <div class="team-card fade-up d3"><div class="team-av">📱</div><div class="team-name">مطور التطبيق</div><div class="team-role">Lead Developer</div><div class="team-bio">متخصص Flutter مع خبرة في تطبيقات الـ Fintech والأمان والتشفير. قيد التعاقد — الإطار الزمني محدد بـ 14 أسبوعاً.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ASK -->
+<div class="section" id="ask">
+  <div class="section-inner">
+    <div class="fade-up"><div class="eyebrow">طلب الاستثمار</div>
+    <h2 class="sec-title">ندعوك للانضمام<br>في المرحلة التأسيسية</h2>
+    <p class="sec-desc">نبحث عن شريك استراتيجي — ليس مجرد تمويل، بل خبرة وشبكة تضاف لما لدينا.</p></div>
+    <div class="ask-box fade-up">
+      <div class="ask-amount">100,000 – 250,000 ﷼</div>
+      <div class="ask-label">المبلغ المطلوب في جولة البذرة</div>
+      <div class="ask-use">
+        <div class="ask-use-item"><div class="ask-use-pct">50%</div><div class="ask-use-label">البرمجة والتطوير (Flutter + Backend)</div></div>
+        <div class="ask-use-item"><div class="ask-use-pct">25%</div><div class="ask-use-label">التصميم والتجربة + الاختبار والأمان</div></div>
+        <div class="ask-use-item"><div class="ask-use-pct">25%</div><div class="ask-use-label">الإطلاق والتسويق + احتياطي التشغيل</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px">
+        <div style="background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center"><div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:4px">حصة قابلة للتفاوض</div><div style="font-size:10px;color:var(--muted)">بناءً على التقييم المتفق عليه</div></div>
+        <div style="background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center"><div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:4px">14 أسبوع للإطلاق</div><div style="font-size:10px;color:var(--muted)">جدول زمني محدد وواقعي</div></div>
+        <div style="background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center"><div style="font-size:13px;font-weight:800;color:var(--purple);margin-bottom:4px">Board Seat متاح</div><div style="font-size:10px;color:var(--muted)">للمستثمر الاستراتيجي</div></div>
+      </div>
+      <a href="#contact" class="btn-big" style="display:inline-block;margin-bottom:12px">طلب اجتماع مع الفريق</a>
+      <div style="font-size:11px;color:var(--muted)">أو تواصل مباشرة على <a href="mailto:invest@mizan.app" style="color:var(--accent);text-decoration:none">invest@mizan.app</a></div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-box fade-up" id="contact">
+      <div style="text-align:center;margin-bottom:28px">
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px">أرسل لنا رسالة مباشرة</div>
+        <div style="font-size:12px;color:var(--muted)">سيتواصل معك الفريق خلال 24 ساعة</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">الاسم الكامل</label><input class="form-input" type="text" placeholder="أ. محمد العمري"></div>
+        <div class="form-group"><label class="form-label">رقم الجوال</label><input class="form-input" type="tel" placeholder="+966 5X XXX XXXX"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input class="form-input" type="email" placeholder="name@company.com"></div>
+        <div class="form-group"><label class="form-label">الجهة / الشركة</label><input class="form-input" type="text" placeholder="اسم الشركة أو الصندوق"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label">رسالتك</label><textarea class="form-textarea" placeholder="أخبرنا عن اهتمامك بالمشروع، خبرتك في القطاع، أو أي أسئلة لديك..."></textarea></div>
+      <button class="form-submit" onclick="submitForm(this)">إرسال طلب الاجتماع ←</button>
+      <div class="form-note">🔒 معلوماتك سرية ولن تُشارك مع أي طرف ثالث</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span>مي</span>زان</div>
+    <div class="footer-links">
+      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="mailto:invest@mizan.app">تواصل</a>
+    </div>
+    <div class="footer-copy">© 2026 ميزان · وثيقة سرية للمستثمرين</div>
+  </div>
+</footer>
+
+</div><!-- /mainContent -->
+
+<script>
+function toggleNDA(){
+  const checked=document.getElementById('ndaCheck').checked
+  const btn=document.getElementById('ndaBtn')
+  btn.classList.toggle('active',checked)
+}
+function enterSite(){
+  if(!document.getElementById('ndaCheck').checked)return
+  document.getElementById('ndaGate').style.display='none'
+  document.getElementById('mainContent').style.display='block'
+  window.scrollTo(0,0)
+}
+
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1})
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el))
+
+function submitForm(btn){
+  btn.textContent='✓ تم الإرسال — سنتواصل معك قريباً'
+  btn.style.background='var(--adim)'
+  btn.style.color='var(--accent)'
+  btn.style.border='1px solid var(--amid)'
+  btn.disabled=true
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميزان — منصة الاستثمار الصحي المغلقة</title>
+<meta name="description" content="ميزان — أول منصة رقمية مغلقة تربط تجار جملة الأدوية والمستلزمات الطبية بالمستثمرين في المملكة">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚕️</text></svg>">
+<style>
+:root{--bg:#080F1C;--surf:#0C1828;--card:#101E30;--border:#182840;--accent:#00C896;--adim:rgba(0,200,150,.10);--amid:rgba(0,200,150,.22);--gold:#F5A623;--gdim:rgba(245,166,35,.10);--gmid:rgba(245,166,35,.22);--purple:#8B5CF6;--pdim:rgba(139,92,246,.10);--red:#FF5A5A;--rdim:rgba(255,90,90,.10);--text:#E4F0FF;--soft:#8AAAC8;--muted:#3D5A78}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.08)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,200,150,.2)}50%{box-shadow:0 0 40px rgba(0,200,150,.5)}}
+@keyframes scanLine{0%{top:0;opacity:.6}100%{top:100%;opacity:0}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(8,15,28,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-logo{font-size:22px;font-weight:900;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:var(--accent)}
+.nav-logo-icon{width:34px;height:34px;border-radius:10px;background:var(--adim);border:1px solid var(--amid);display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{color:var(--soft);font-size:13px;text-decoration:none;transition:color .2s;font-weight:600}.nav-links a:hover{color:var(--accent)}
+.nav-btns{display:flex;gap:10px;align-items:center}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--soft);border-radius:10px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s}.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border:none;color:var(--bg);border-radius:10px;padding:9px 20px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .2s}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,200,150,.4)}
+
+/* TICKER */
+.ticker-wrap{background:var(--surf);border-bottom:1px solid var(--border);padding:9px 0;overflow:hidden;white-space:nowrap;position:fixed;top:57px;left:0;right:0;z-index:199}
+.ticker-track{display:inline-flex;gap:0;animation:ticker 30s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 28px;font-size:11px;font-weight:700;color:var(--muted);border-left:1px solid var(--border)}
+.ticker-item span{color:var(--accent)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:140px 48px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% -5%,rgba(0,200,150,.09) 0%,transparent 65%),radial-gradient(ellipse 45% 50% at 95% 75%,rgba(139,92,246,.07) 0%,transparent 60%),radial-gradient(ellipse 35% 40% at 5% 80%,rgba(245,166,35,.05) 0%,transparent 60%)}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,200,150,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,150,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 80%)}
+.hero-inner{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-left{text-align:right}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--adim);border:1px solid var(--amid);border-radius:100px;padding:7px 18px;margin-bottom:26px;font-size:11px;color:var(--accent);font-weight:700;animation:fadeUp .5s ease both}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s ease infinite}
+.hero-title{font-size:clamp(34px,4vw,58px);font-weight:900;line-height:1.08;letter-spacing:-2px;margin-bottom:18px;animation:fadeUp .5s .1s ease both}
+.hero-title .ac{color:var(--accent)}
+.hero-title .gold{color:var(--gold)}
+.hero-desc{font-size:15px;color:var(--soft);line-height:1.8;margin-bottom:32px;animation:fadeUp .5s .2s ease both}
+.hero-actions{display:flex;gap:12px;margin-bottom:36px;animation:fadeUp .5s .3s ease both}
+.hero-btn{background:var(--accent);color:var(--bg);border:none;border-radius:14px;padding:14px 30px;font-size:15px;font-weight:800;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-block}.hero-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,200,150,.4)}
+.hero-btn-out{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:14px 30px;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-block}.hero-btn-out:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:24px;animation:fadeUp .5s .4s ease both}
+.hero-stat-item{display:flex;flex-direction:column;gap:2px}
+.hero-stat-val{font-size:20px;font-weight:900;color:var(--accent)}
+.hero-stat-label{font-size:10px;color:var(--muted);font-weight:600}
+.hero-stat-sep{width:1px;background:var(--border)}
+
+/* PHONE MOCKUP */
+.phone-wrap{position:relative;animation:float 4s ease-in-out infinite}
+.phone{width:260px;margin:0 auto;background:var(--card);border-radius:38px;border:1px solid var(--border);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px var(--border),inset 0 0 0 1px rgba(255,255,255,.03);position:relative}
+.phone-status{height:36px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:10px;font-weight:700;color:var(--text)}
+.phone-notch{width:80px;height:20px;background:var(--bg);border-radius:0 0 14px 14px;margin:0 auto;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.phone-screen{background:var(--bg);padding:12px;min-height:480px;position:relative;overflow:hidden}
+.scan-line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scanLine 3s ease-in-out infinite;opacity:.4}
+.phone-home{width:80px;height:3px;background:var(--border);border-radius:2px;margin:10px auto 6px}
+
+/* Phone UI elements */
+.p-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.p-logo{font-size:14px;font-weight:900}.p-logo span{color:var(--accent)}
+.p-live{display:flex;align-items:center;gap:4px;background:var(--rdim);border:1px solid rgba(255,90,90,.3);border-radius:6px;padding:3px 7px;font-size:8px;color:var(--red);font-weight:700}
+.p-live-dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:pulse 1s ease infinite}
+.p-session{background:var(--rdim);border:1px solid rgba(255,90,90,.25);border-radius:10px;padding:8px 10px;margin-bottom:8px;text-align:center}
+.p-session-label{font-size:7px;color:var(--red);font-weight:700;margin-bottom:3px}
+.p-timer{font-size:16px;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:1px}
+.p-kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.p-kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px}
+.p-kpi-v{font-size:12px;font-weight:900}
+.p-kpi-l{font-size:7px;color:var(--muted);margin-top:2px}
+.p-bar{height:2px;background:var(--border);border-radius:2px;margin-top:5px;overflow:hidden}
+.p-bar-f{height:100%;border-radius:2px}
+.p-section-title{font-size:7px;color:var(--muted);font-weight:700;margin-bottom:5px;letter-spacing:.5px}
+.p-room{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.p-room-icon{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.p-room-name{font-size:9px;font-weight:700}
+.p-room-sub{font-size:7px;color:var(--muted)}
+.p-badge{font-size:7px;font-weight:800;border-radius:4px;padding:2px 5px;margin-right:auto;flex-shrink:0}
+.p-nav{display:flex;background:var(--surf);border-top:1px solid var(--border);padding:6px 0}
+.p-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7px;color:var(--muted)}
+.p-nav-item.active{color:var(--accent)}
+.p-nav-icon{font-size:14px}
+
+/* FEATURES */
+.features-wrap{padding:96px 0;background:var(--surf);border-top:1px solid var(--border)}
+.features-inner{max-width:1100px;margin:0 auto;padding:0 48px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:all .3s;cursor:default}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.3);border-color:var(--amid)}
+.feat-top-line{position:absolute;top:0;left:0;right:0;height:2px}
+.feat-icon{font-size:32px;margin-bottom:16px}
+.feat-title{font-size:17px;font-weight:800;margin-bottom:8px}
+.feat-desc{font-size:13px;color:var(--soft);line-height:1.7}
+.feat-tag{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:10px;color:var(--accent);font-weight:700;background:var(--adim);border-radius:6px;padding:3px 9px}
+
+/* HOW IT WORKS */
+.how-wrap{padding:96px 0}
+.how-inner{max-width:1100px;margin:0 auto;padding:0 48px}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:52px;align-items:center}
+.how-steps{display:flex;flex-direction:column;gap:0}
+.how-step{display:flex;gap:20px;padding:0 0 28px;position:relative}
+.how-step:not(:last-child)::after{content:'';position:absolute;right:15px;top:34px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--border),transparent)}
+.how-step-num{width:32px;height:32px;border-radius:50%;background:var(--adim);border:2px solid var(--amid);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);flex-shrink:0}
+.how-step-title{font-size:15px;font-weight:800;margin-bottom:6px}
+.how-step-desc{font-size:13px;color:var(--soft);line-height:1.7}
+.how-visual{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.how-visual::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--purple))}
+
+/* DEAL CARD mockup */
+.deal-card{background:var(--surf);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.deal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.deal-code{font-size:11px;color:var(--muted);font-weight:700}
+.deal-status-open{background:var(--adim);color:var(--accent);border:1px solid var(--amid);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:800}
+.deal-status-locked{color:var(--gold);font-size:11px;font-weight:700}
+.deal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.deal-cell{background:var(--card);border-radius:8px;padding:7px 8px;text-align:right}
+.deal-cell-label{font-size:8px;color:var(--muted)}
+.deal-cell-val{font-size:11px;font-weight:700;margin-top:2px}
+.deal-btn-open{width:100%;background:var(--adim);border:1px solid var(--amid);border-radius:9px;padding:8px;font-size:11px;font-weight:700;color:var(--accent);cursor:pointer;text-align:center}
+.deal-btn-locked{width:100%;background:var(--gdim);border:1px solid var(--gmid);border-radius:9px;padding:8px;font-size:11px;font-weight:700;color:var(--gold);cursor:pointer;text-align:center}
+
+/* SOCIAL PROOF */
+.proof-wrap{padding:96px 0;background:var(--surf);border-top:1px solid var(--border)}
+.proof-inner{max-width:1100px;margin:0 auto;padding:0 48px}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.proof-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;transition:border-color .2s}.proof-card:hover{border-color:var(--amid)}
+.proof-quote{font-size:13px;color:var(--soft);line-height:1.8;margin-bottom:20px;font-style:italic}
+.proof-stars{color:var(--gold);font-size:13px;margin-bottom:12px;letter-spacing:2px}
+.proof-author{display:flex;align-items:center;gap:10px}
+.proof-avatar{width:36px;height:36px;border-radius:10px;background:var(--adim);border:1px solid var(--amid);display:flex;align-items:center;justify-content:center;font-size:16px}
+.proof-name{font-size:13px;font-weight:800}
+.proof-role{font-size:10px;color:var(--muted)}
+
+/* SECURITY */
+.sec-wrap{padding:96px 0}
+.sec-inner{max-width:1100px;margin:0 auto;padding:0 48px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:52px;align-items:center}
+.sec-list{display:flex;flex-direction:column;gap:14px}
+.sec-item{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px}
+.sec-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--adim);border:1px solid var(--amid)}
+.sec-title{font-size:13px;font-weight:800;margin-bottom:4px}
+.sec-desc{font-size:11px;color:var(--soft);line-height:1.6}
+.sec-visual{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;position:relative;overflow:hidden;text-align:center}
+.sec-visual::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),#00FFB3)}
+.sec-shield{font-size:64px;margin-bottom:20px;display:block;animation:float 3s ease-in-out infinite}
+.sec-levels{display:flex;flex-direction:column;gap:10px;text-align:right}
+.sec-level{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.sec-level-badge{font-size:18px;width:36px;flex-shrink:0;text-align:center}
+.sec-level-title{font-size:12px;font-weight:800;margin-bottom:2px}
+.sec-level-sub{font-size:10px;color:var(--muted)}
+.sec-level-req{font-size:9px;font-weight:700;border-radius:5px;padding:2px 7px;margin-right:auto;flex-shrink:0}
+
+/* CTA */
+.cta-wrap{padding:96px 0;text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(0,200,150,.07) 0%,transparent 70%)}
+.cta-inner{position:relative;max-width:680px;margin:0 auto;padding:0 48px}
+.cta-badge{display:inline-flex;align-items:center;gap:8px;background:var(--adim);border:1px solid var(--amid);border-radius:100px;padding:7px 18px;margin-bottom:24px;font-size:11px;color:var(--accent);font-weight:700}
+.cta-title{font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-1.5px;margin-bottom:16px}
+.cta-desc{font-size:15px;color:var(--soft);margin-bottom:36px;line-height:1.8}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.cta-note{font-size:11px;color:var(--muted)}
+.cta-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;text-align:right}
+.cta-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.cta-card-icon{font-size:22px;margin-bottom:10px}
+.cta-card-title{font-size:13px;font-weight:800;margin-bottom:5px}
+.cta-card-desc{font-size:11px;color:var(--soft);line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--surf);border-top:1px solid var(--border);padding:0 48px}
+.footer-main{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding:52px 0 40px}
+.footer-brand{}
+.footer-brand-logo{font-size:20px;font-weight:900;margin-bottom:12px}.footer-brand-logo span{color:var(--accent)}
+.footer-brand-desc{font-size:12px;color:var(--muted);line-height:1.7;max-width:240px;margin-bottom:18px}
+.footer-badge{display:inline-flex;align-items:center;gap:6px;background:var(--adim);border:1px solid var(--amid);border-radius:8px;padding:5px 12px;font-size:10px;color:var(--accent);font-weight:700}
+.footer-col-title{font-size:12px;font-weight:800;color:var(--text);margin-bottom:16px;letter-spacing:.5px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s}.footer-links a:hover{color:var(--accent)}
+.footer-bottom{max-width:1100px;margin:0 auto;padding:20px 0;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:11px;color:var(--muted)}
+.footer-bottom-links{display:flex;gap:18px}.footer-bottom-links a{font-size:11px;color:var(--muted);text-decoration:none;transition:color .2s}.footer-bottom-links a:hover{color:var(--accent)}
+
+/* Eyebrow / section headers */
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.sec-title{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-1.5px;margin-bottom:14px;line-height:1.1}
+.sec-desc{font-size:15px;color:var(--soft);max-width:480px;line-height:1.8}
+
+/* Mobile */
+@media(max-width:900px){
+  nav{padding:12px 20px}.nav-links{display:none}
+  .hero{padding:130px 20px 60px}
+  .hero-inner{grid-template-columns:1fr;gap:40px}.hero-left{text-align:center}.hero-actions{justify-content:center}.hero-stats{justify-content:center}
+  .features-inner,.how-inner,.proof-inner,.sec-inner{padding:0 20px}
+  .features-grid,.proof-grid{grid-template-columns:1fr}
+  .how-grid,.sec-grid{grid-template-columns:1fr}
+  .cta-inner{padding:0 20px}.cta-cards{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr;gap:28px;padding:36px 0 28px}
+  footer{padding:0 20px}.footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚕️</div>
+    <span>مي</span>زان
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#how">كيف تعمل</a></li>
+    <li><a href="#security">الأمان</a></li>
+    <li><a href="investor.html">المستثمرون</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="investor.html" class="btn-ghost">وثيقة المستثمرين</a>
+    <a href="#cta" class="btn-primary">ابدأ مجاناً</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item">⚕️ ميزان <span>مفتوح للتسجيل المبكر</span></div>
+    <div class="ticker-item">سوق الأدوية <span>47 مليار ﷼</span></div>
+    <div class="ticker-item">نمو القطاع <span>+23% سنوياً</span></div>
+    <div class="ticker-item">غرف مغلقة <span>بالدعوة فقط</span></div>
+    <div class="ticker-item">جلسة الصفقات <span>كل أسبوع</span></div>
+    <div class="ticker-item">تشفير <span>End-to-End</span></div>
+    <div class="ticker-item">رؤية 2030 <span>تدفع النمو</span></div>
+    <!-- repeat -->
+    <div class="ticker-item">⚕️ ميزان <span>مفتوح للتسجيل المبكر</span></div>
+    <div class="ticker-item">سوق الأدوية <span>47 مليار ﷼</span></div>
+    <div class="ticker-item">نمو القطاع <span>+23% سنوياً</span></div>
+    <div class="ticker-item">غرف مغلقة <span>بالدعوة فقط</span></div>
+    <div class="ticker-item">جلسة الصفقات <span>كل أسبوع</span></div>
+    <div class="ticker-item">تشفير <span>End-to-End</span></div>
+    <div class="ticker-item">رؤية 2030 <span>تدفع النمو</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><div class="hero-grad"></div><div class="hero-grid-lines"></div></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="hero-badge-dot"></div>المملكة العربية السعودية · قطاع الرعاية الصحية</div>
+      <h1 class="hero-title">
+        تداول الأدوية<br>بـ<span class="ac">سرية تامة</span><br>وربح <span class="gold">مضمون</span>
+      </h1>
+      <p class="hero-desc">ميزان هي المنصة الرقمية المغلقة الأولى في المملكة التي تجمع تجار جملة الأدوية والمستلزمات الطبية مع المستثمرين — داخل بيئة مشفرة لا يراها أحد من الخارج.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="hero-btn">انضم للقائمة المبكرة</a>
+        <a href="#how" class="hero-btn-out">كيف تعمل؟</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item"><div class="hero-stat-val">47B ﷼</div><div class="hero-stat-label">حجم السوق</div></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat-item"><div class="hero-stat-val">صفر</div><div class="hero-stat-label">منافس مباشر</div></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat-item"><div class="hero-stat-val">100%</div><div class="hero-stat-label">مشفرة</div></div>
+      </div>
+    </div>
+
+    <!-- PHONE MOCKUP -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-status">
+          <span>9:41</span>
+          <div class="phone-notch"></div>
+          <span style="display:flex;gap:4px;font-size:11px">●●● 🔋</span>
+        </div>
+        <div class="phone-screen">
+          <div class="scan-line" id="scanLine"></div>
+          <div class="p-header">
+            <div class="p-logo"><span>مي</span>زان</div>
+            <div class="p-live"><div class="p-live-dot"></div>مباشر</div>
+          </div>
+          <div class="p-session">
+            <div class="p-session-label">⚡ جلسة الصفقات — مفتوحة</div>
+            <div class="p-timer" id="phoneTimer">01:24:08</div>
+          </div>
+          <div class="p-kpi-row">
+            <div class="p-kpi">
+              <div class="p-kpi-v" style="color:var(--accent)">284K ﷼</div>
+              <div class="p-kpi-l">الاستثمار</div>
+              <div class="p-bar"><div class="p-bar-f" style="width:72%;background:var(--accent)"></div></div>
+            </div>
+            <div class="p-kpi">
+              <div class="p-kpi-v" style="color:var(--gold)">128K ﷼</div>
+              <div class="p-kpi-l">صافي الربح</div>
+              <div class="p-bar"><div class="p-bar-f" style="width:45%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+          <div class="p-section-title">غرفك المغلقة</div>
+          <div class="p-room">
+            <div class="p-room-icon" style="background:var(--adim);border:1px solid var(--amid)">🟢</div>
+            <div><div class="p-room-name">غرفة الأدوية الحصرية</div><div class="p-room-sub">12/15 عضو · 3 صفقات نشطة</div></div>
+            <div class="p-badge" style="background:var(--adim);color:var(--accent)">موثق</div>
+          </div>
+          <div class="p-room">
+            <div class="p-room-icon" style="background:var(--border)">🔒</div>
+            <div><div class="p-room-name">مستثمرو المستلزمات</div><div class="p-room-sub">8/10 عضو · 5 صفقات</div></div>
+            <div class="p-badge" style="background:var(--gdim);color:var(--gold)">معتمد</div>
+          </div>
+          <div class="p-room">
+            <div class="p-room-icon" style="background:var(--border)">🔒</div>
+            <div><div class="p-room-name">شركاء الأجهزة الطبية</div><div class="p-room-sub">5/8 عضو · 2 صفقات</div></div>
+            <div class="p-badge" style="background:var(--pdim);color:var(--purple)">VIP</div>
+          </div>
+          <div class="p-nav">
+            <div class="p-nav-item active"><div class="p-nav-icon">📊</div>الرئيسية</div>
+            <div class="p-nav-item"><div class="p-nav-icon">📦</div>بضائعي</div>
+            <div class="p-nav-item"><div class="p-nav-icon">🚪</div>الغرف</div>
+            <div class="p-nav-item"><div class="p-nav-icon">⚡</div>الجلسة</div>
+            <div class="p-nav-item"><div class="p-nav-icon">📈</div>تقاريري</div>
+          </div>
+        </div>
+        <div class="phone-home"></div>
+      </div>
+      <!-- Glow -->
+      <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:160px;height:40px;background:radial-gradient(ellipse,rgba(0,200,150,.3) 0%,transparent 70%);pointer-events:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-wrap" id="features">
+  <div class="features-inner">
+    <div class="fade-up">
+      <div class="eyebrow">المميزات</div>
+      <h2 class="sec-title">كل ما تحتاجه<br>في مكان واحد مشفر</h2>
+      <p class="sec-desc">ميزان ليست مجرد أداة تتبع — هي منظومة متكاملة للتداول الصحي السري.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card fade-up d1">
+        <div class="feat-top-line" style="background:linear-gradient(90deg,var(--accent),#00FFB3)"></div>
+        <div class="feat-icon">🔐</div>
+        <div class="feat-title">الغرف المغلقة</div>
+        <div class="feat-desc">أنشئ غرفتك الخاصة وادعُ من تختار فقط. كل صفقة داخل الغرفة مشفرة ومخفية عن الجميع خارجها.</div>
+        <div class="feat-tag">بالدعوة فقط ✓</div>
+      </div>
+      <div class="feat-card fade-up d2">
+        <div class="feat-top-line" style="background:linear-gradient(90deg,var(--gold),#FFD700)"></div>
+        <div class="feat-icon">📩</div>
+        <div class="feat-title">نظام المظاريف</div>
+        <div class="feat-desc">صفقاتك مخفية حتى يدفع المهتم رسوم الفتح. يفلتر غير الجادين ويولّد لك إيراداً قبل أي اتفاق.</div>
+        <div class="feat-tag">20 ﷼ لكل فتح ✓</div>
+      </div>
+      <div class="feat-card fade-up d3">
+        <div class="feat-top-line" style="background:linear-gradient(90deg,var(--red),var(--gold))"></div>
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">جلسة الصفقات</div>
+        <div class="feat-desc">مرة أسبوعياً لمدة ساعتين فقط — جلسة حصرية للأعضاء الموثقين. من غاب خسر الفرصة.</div>
+        <div class="feat-tag">حصري أسبوعياً ✓</div>
+      </div>
+      <div class="feat-card fade-up d1">
+        <div class="feat-top-line" style="background:linear-gradient(90deg,var(--purple),#B47FFF)"></div>
+        <div class="feat-icon">💰</div>
+        <div class="feat-title">تمويل الصفقات</div>
+        <div class="feat-desc">المستثمر يموّل، التاجر ينفّذ، الأرباح تُقسّم. حتى لو ما عندك سجل تجاري — هويتك الوطنية تكفي.</div>
+        <div class="feat-tag">بدون سجل تجاري ✓</div>
+      </div>
+      <div class="feat-card fade-up d2">
+        <div class="feat-top-line" style="background:linear-gradient(90deg,var(--accent),var(--purple))"></div>
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">تحليل الأرباح</div>
+        <div class="feat-desc">أضف بضاعتك وشوف هامش الربح فورياً. تقارير شهرية وسنوية مصورة لكل منتج وكل فئة.</div>
+        <div class="feat-tag">قرارات مبنية على بيانات ✓</div>
+      </div>
+      <div class="feat-card fade-up d3">
+        <div class="feat-top-line" style="background:linear-gradient(90deg,var(--gold),var(--accent))"></div>
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-title">ضمان الصفقات</div>
+        <div class="feat-desc">ودائع العضوية + بوابة دفع مرخصة + توثيق قانوني. كل صفقة محمية من البداية للنهاية.</div>
+        <div class="feat-tag">حماية كاملة ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-wrap" id="how">
+  <div class="how-inner">
+    <div class="fade-up">
+      <div class="eyebrow">كيف تعمل</div>
+      <h2 class="sec-title">بسيطة للمستخدم،<br>معقدة في الخلفية</h2>
+      <p class="sec-desc">أربع خطوات تفصلك عن أول صفقة آمنة.</p>
+    </div>
+    <div class="how-grid fade-up">
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-num">١</div>
+          <div><div class="how-step-title">سجّل وتحقق</div><div class="how-step-desc">أدخل رقم جوالك واختر دورك (تاجر / مستثمر / مورد). التحقق يتم بالهوية الوطنية أو السجل التجاري.</div></div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">٢</div>
+          <div><div class="how-step-title">ادخل غرفة أو أنشئ واحدة</div><div class="how-step-desc">انضم لغرفة موجودة بدعوة من عضو، أو أنشئ غرفتك الخاصة واختر من تدعو.</div></div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">٣</div>
+          <div><div class="how-step-title">انشر صفقتك أو فتح مظروف</div><div class="how-step-desc">تاجر: انشر بضاعتك كمظروف مغلق. مستثمر: ادفع 20 ﷼ لفتح الصفقة وشوف كل التفاصيل.</div></div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">٤</div>
+          <div><div class="how-step-title">أغلق الصفقة واقبض</div><div class="how-step-desc">الاتفاق يُوثَّق رقمياً داخل التطبيق. المنصة تضمن الحقوق وتوزع الأرباح تلقائياً.</div></div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:14px">الجلسة الأسبوعية — مثال حي</div>
+        <div class="deal-card">
+          <div class="deal-header"><div class="deal-code">#SD-441</div><div class="deal-status-locked">📩 مظروف مغلق</div></div>
+          <div class="deal-grid">
+            <div class="deal-cell"><div class="deal-cell-label">الفئة</div><div class="deal-cell-val">أدوية</div></div>
+            <div class="deal-cell"><div class="deal-cell-label">الكمية</div><div class="deal-cell-val">2,000 علبة</div></div>
+            <div class="deal-cell"><div class="deal-cell-label">الحد الأدنى</div><div class="deal-cell-val">45K ﷼</div></div>
+          </div>
+          <div class="deal-btn-locked">📩 فتح المظروف · 20 ﷼</div>
+        </div>
+        <div class="deal-card" style="border-color:var(--amid)">
+          <div class="deal-header"><div class="deal-code">#SD-442</div><div class="deal-status-open">+48% هامش</div></div>
+          <div class="deal-grid">
+            <div class="deal-cell"><div class="deal-cell-label">الفئة</div><div class="deal-cell-val">مستلزمات</div></div>
+            <div class="deal-cell"><div class="deal-cell-label">الكمية</div><div class="deal-cell-val">500 كرتون</div></div>
+            <div class="deal-cell"><div class="deal-cell-label">الربح الكلي</div><div class="deal-cell-val" style="color:var(--gold)">13,440 ﷼</div></div>
+          </div>
+          <div class="deal-btn-open">🤝 الاشتراك في الصفقة</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <div style="flex:1;background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center">
+            <div style="font-size:13px;font-weight:900;color:var(--red)">01:22:14</div>
+            <div style="font-size:8px;color:var(--muted);margin-top:2px">متبقي</div>
+          </div>
+          <div style="flex:1;background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center">
+            <div style="font-size:13px;font-weight:900;color:var(--accent)">12</div>
+            <div style="font-size:8px;color:var(--muted);margin-top:2px">مشارك</div>
+          </div>
+          <div style="flex:1;background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center">
+            <div style="font-size:13px;font-weight:900;color:var(--gold)">3</div>
+            <div style="font-size:8px;color:var(--muted);margin-top:2px">صفقات</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-wrap">
+  <div class="proof-inner">
+    <div class="fade-up">
+      <div class="eyebrow">من يستفيد من ميزان</div>
+      <h2 class="sec-title">ثلاثة أطراف،<br>فائدة واحدة</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card fade-up d1">
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-quote">"أخيراً منصة تفهم احتياجات تاجر الجملة. أعرف هامش ربحي قبل ما أشتري، وأبيع لمشترين موثوقين بدون ما أحد يعرف أسعاري."</div>
+        <div class="proof-author"><div class="proof-avatar">🏪</div><div><div class="proof-name">تاجر جملة</div><div class="proof-role">أدوية ومستلزمات · الرياض</div></div></div>
+      </div>
+      <div class="proof-card fade-up d2">
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-quote">"عندي سيولة وأبحث عن فرص ربح حقيقية. ميزان تعطيني وصول لصفقات ما كنت أعرف عنها — وبضمان وحماية."</div>
+        <div class="proof-author"><div class="proof-avatar">💰</div><div><div class="proof-name">مستثمر</div><div class="proof-role">بدون سجل تجاري · جدة</div></div></div>
+      </div>
+      <div class="proof-card fade-up d3">
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-quote">"كشركة أم، نحتاج نوصل عروضنا لعملاء محددين بأسعار مختلفة. الغرف المغلقة في ميزان حلّت هذه المشكلة تماماً."</div>
+        <div class="proof-author"><div class="proof-avatar">🏭</div><div><div class="proof-name">مدير مبيعات</div><div class="proof-role">شركة أم للأدوية · الدمام</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="sec-wrap" id="security">
+  <div class="sec-inner">
+    <div class="fade-up">
+      <div class="eyebrow">الأمان والسرية</div>
+      <h2 class="sec-title">سريتك ليست وعداً —<br>هي هندسة</h2>
+      <p class="sec-desc">بنينا ميزان من الداخل بمعيار المنصات المالية، لأن بيانات صفقاتك تستحق أكثر من كلمة مرور.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="sec-list fade-up">
+        <div class="sec-item"><div class="sec-icon">🔒</div><div><div class="sec-title">تشفير من الطرف للطرف</div><div class="sec-desc">كل محادثة وصفقة مشفرة بـ AES-256 — حتى نحن لا نقدر نقرأها.</div></div></div>
+        <div class="sec-item"><div class="sec-icon">👁️</div><div><div class="sec-title">سرية الأسعار والموردين</div><div class="sec-desc">سعر الشراء وهوية المورد لا يظهران لأحد خارج أطراف الصفقة — أبداً.</div></div></div>
+        <div class="sec-item"><div class="sec-icon">📝</div><div><div class="sec-title">عقد NDA عند التسجيل</div><div class="sec-desc">كل عضو يوقّع رقمياً على اتفاقية سرية وعدم منافسة قبل دخول أي غرفة.</div></div></div>
+        <div class="sec-item"><div class="sec-icon">🗄️</div><div><div class="sec-title">سجل لا يُمحى</div><div class="sec-desc">كل عملية مسجلة بتاريخ ووقت ولا يمكن التلاعب بها — حماية لحقوق الجميع.</div></div></div>
+      </div>
+      <div class="sec-visual fade-up d2">
+        <span class="sec-shield">🛡️</span>
+        <div style="font-size:14px;font-weight:800;margin-bottom:6px">مستويات الوصول</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:20px">الوصول يُناسب التحقق — كل مستوى يفتح إمكانيات أكبر</div>
+        <div class="sec-levels">
+          <div class="sec-level">
+            <div class="sec-level-badge">🪪</div>
+            <div><div class="sec-level-title">عضو عادي</div><div class="sec-level-sub">إضافة منتجات + غرف محدودة</div></div>
+            <div class="sec-level-req" style="background:var(--adim);color:var(--accent)">هوية</div>
+          </div>
+          <div class="sec-level">
+            <div class="sec-level-badge">✅</div>
+            <div><div class="sec-level-title">عضو موثق</div><div class="sec-level-sub">جلسات الصفقات + غرف مفتوحة</div></div>
+            <div class="sec-level-req" style="background:var(--gdim);color:var(--gold)">سجل تجاري</div>
+          </div>
+          <div class="sec-level">
+            <div class="sec-level-badge">⭐</div>
+            <div><div class="sec-level-title">عضو معتمد</div><div class="sec-level-sub">كامل الصلاحيات + الصفقات الكبرى</div></div>
+            <div class="sec-level-req" style="background:var(--pdim);color:var(--purple)">ضمان مالي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap" id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner fade-up">
+    <div class="cta-badge">🚀 التسجيل المبكر مفتوح الآن</div>
+    <h2 class="cta-title">انضم قبل الإطلاق<br>واحصل على مزايا التأسيس</h2>
+    <p class="cta-desc">أول 50 عضو يسجلون يحصلون على باقة Pro مجاناً لـ 3 أشهر + أولوية الوصول لأول جلسة صفقات.</p>
+    <div class="cta-btns">
+      <a href="#" onclick="joinEarly(this)" class="hero-btn">سجّل اهتمامك مجاناً</a>
+      <a href="investor.html" class="hero-btn-out">أنا مستثمر</a>
+    </div>
+    <div class="cta-note">🔒 لا بطاقة ائتمانية · لا التزامات · سنتواصل معك عند الإطلاق</div>
+    <div class="cta-cards">
+      <div class="cta-card">
+        <div class="cta-card-icon">🎁</div>
+        <div class="cta-card-title">Pro مجاناً 3 أشهر</div>
+        <div class="cta-card-desc">للأعضاء المبكرين الـ 50 الأوائل — وصول كامل بلا قيود.</div>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-icon">⚡</div>
+        <div class="cta-card-title">أولوية الجلسة الأولى</div>
+        <div class="cta-card-desc">أنت من أوائل من يرى صفقات الجلسة التأسيسية الأسبوعية.</div>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-icon">🏆</div>
+        <div class="cta-card-title">شارة المؤسس</div>
+        <div class="cta-card-desc">بادج خاص يظهر لأعضاء الغرف — يرفع مصداقيتك فورياً.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-brand-logo"><span>مي</span>زان ⚕️</div>
+      <div class="footer-brand-desc">منصة الاستثمار الصحي المغلقة — تربط تجار الجملة بالمستثمرين داخل بيئة مشفرة وسرية تامة.</div>
+      <div class="footer-badge">🔒 مشفرة بالكامل</div>
+    </div>
+    <div>
+      <div class="footer-col-title">المنصة</div>
+      <div class="footer-links">
+        <a href="#features">المميزات</a>
+        <a href="#how">كيف تعمل</a>
+        <a href="#security">الأمان</a>
+        <a href="#cta">التسجيل المبكر</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">للمستثمرين</div>
+      <div class="footer-links">
+        <a href="investor.html">وثيقة المستثمرين</a>
+        <a href="investor.html#opportunity">فرصة الاستثمار</a>
+        <a href="investor.html#financials">الأرقام المالية</a>
+        <a href="investor.html#ask">طلب اجتماع</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">تواصل</div>
+      <div class="footer-links">
+        <a href="mailto:hello@mizan.app">hello@mizan.app</a>
+        <a href="mailto:invest@mizan.app">invest@mizan.app</a>
+        <a href="#">تويتر / X</a>
+        <a href="#">لينكدإن</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 ميزان · جميع الحقوق محفوظة · المملكة العربية السعودية</div>
+    <div class="footer-bottom-links">
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">شروط الاستخدام</a>
+      <a href="#">اتفاقية السرية</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll animations
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: .1});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Live timer on phone
+(function(){
+  let s = 5048;
+  const el = document.getElementById('phoneTimer');
+  if(!el) return;
+  setInterval(() => {
+    s = s > 0 ? s - 1 : 7200;
+    const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+    el.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  }, 1000);
+})();
+
+// Join early
+function joinEarly(btn) {
+  btn.textContent = '✓ تم التسجيل — سنتواصل معك قريباً!';
+  btn.style.background = 'var(--adim)';
+  btn.style.color = 'var(--accent)';
+  btn.style.border = '1px solid var(--amid)';
+  btn.style.borderRadius = '14px';
+  btn.style.padding = '14px 30px';
+}
+
+// Nav shrink on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if(window.scrollY > 60) { nav.style.padding = '10px 48px'; }
+  else { nav.style.padding = '14px 48px'; }
+});
+</script>
+</body>
+</html>
